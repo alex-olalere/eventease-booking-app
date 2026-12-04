@@ -1,0 +1,51 @@
+﻿@model EventEaseWebApp.Models.Venue
+
+@{
+    ViewData["Title"] = "Add a new Venue";
+}
+
+<section class="form-wrap">
+    <div class="container">
+
+        <div class="form-head">
+            <span class="eyebrow">Venues</span>
+            <h1 class="display">Add a new venue</h1>
+            <p>Fill in the details below to add a venue to your list.</p>
+        </div>
+
+        <div class="form-card">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+                <div class="form-field">
+                    <label for="Name" class="form-label">Name</label>
+                    <input type="text" class="form-input" id="Name" name="Name" placeholder="e.g. Sandton Convention Centre" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="Location" class="form-label">Location</label>
+                    <input type="text" class="form-input" id="Location" name="Location" placeholder="e.g. Johannesburg, Gauteng" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="Capacity" class="form-label">Capacity</label>
+                    <input type="number" class="form-input" id="Capacity" name="Capacity" min="1" placeholder="e.g. 250" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="ImageFile" class="form-label">Venue image</label>
+                    <input type="file" class="form-file" id="ImageFile" name="ImageFile" accept="image/*" required />
+                    <div class="form-hint">PNG or JPG.</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                        Add venue
+                    </button>
+                    <a href="@Url.Action("List", "Venue")" class="btn btn-ghost">Back to venues</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>

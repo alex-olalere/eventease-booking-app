@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+        <div class="hero-head">
+            <span class="eyebrow">EventEase Management System</span>
+            <h1 class="display hero-title">Plan, manage &amp;<br />run <em>every event</em> with ease.</h1>
+            <p class="hero-sub">One calm, organised place to view, add, edit and delete your events, venues and bookings &mdash; without the spreadsheet chaos.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" asp-controller="Event" asp-action="List">
+                    Browse events
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+                <a class="btn btn-ghost" asp-controller="Venue" asp-action="List">View venues</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><b>100+</b><span>Events managed</span></div>
+                <div class="stat"><b>10</b><span>Active venues</span></div>
+                <div class="stat"><b>200</b><span>Bookings handled</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Quick access</span>
+            <h2 class="display">Everything you need, in one suite</h2>
+        </div>
+        <div class="feature-grid">
+
+            <a class="feature-card is-events" asp-controller="Event" asp-action="List">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>
+                </div>
+                <h3>Events</h3>
+                <p>View, add, edit and manage every event in your calendar from a single dashboard.</p>
+                <span class="feature-link">
+                    Open events
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+            </a>
+
+            <a class="feature-card is-venues" asp-controller="Venue" asp-action="List">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6h6v6" /></svg>
+                </div>
+                <h3>Venues</h3>
+                <p>Keep all available venues, capacities and details organised and ready to book.</p>
+                <span class="feature-link">
+                    Open venues
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+            </a>
+
+            <a class="feature-card is-bookings" asp-controller="Booking" asp-action="List">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+                </div>
+                <h3>Bookings</h3>
+                <p>Track, confirm and manage every booking against its event and venue with ease.</p>
+                <span class="feature-link">
+                    Open bookings
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+            </a>
+
+        </div>
+    </div>
+</section>

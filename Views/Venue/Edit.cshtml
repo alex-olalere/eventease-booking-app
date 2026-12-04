@@ -1,0 +1,58 @@
+﻿@model EventEaseWebApp.Models.Venue
+
+@{
+    ViewData["Title"] = "Edit Venue details";
+}
+
+<section class="form-wrap">
+    <div class="container">
+
+        <div class="form-head">
+            <span class="eyebrow">Venues</span>
+            <h1 class="display">Edit venue details</h1>
+            <p>Update the details for this venue and save your changes.</p>
+        </div>
+
+        <div class="form-card">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" id="VenueID" name="VenueID" value="@Model.VenueID" />
+
+                <div class="form-field">
+                    <label for="Name" class="form-label">Name</label>
+                    <input type="text" class="form-input" id="Name" name="Name" value="@Model.Name" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="Location" class="form-label">Location</label>
+                    <input type="text" class="form-input" id="Location" name="Location" value="@Model.Location" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="Capacity" class="form-label">Capacity</label>
+                    <input type="number" class="form-input" id="Capacity" name="Capacity" min="1" value="@Model.Capacity" />
+                </div>
+
+                <div class="form-field">
+                    <label for="ImageFile" class="form-label">Venue image</label>
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <div class="img-preview">
+                            <img src="@Model.Image" alt="Current venue image" />
+                        </div>
+                    }
+                    <input type="file" class="form-file" id="ImageFile" name="ImageFile" accept="image/*" style="margin-top:.7rem" />
+                    <div class="form-hint">Leave empty to keep the current image.</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+                        Update venue
+                    </button>
+                    <a href="@Url.Action("List", "Venue")" class="btn btn-ghost">Back to venues</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,63 @@
+﻿/*
+* Frontend styling and layout assisted by claude (Anthropic)
+* https://claude.ai
+*/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · EventEase</title>
+
+    <!-- Fonts: Fraunces (display) + Plus Jakarta Sans (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EventEaseWebApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-nav">
+        <div class="container nav-inner">
+            <a class="nav-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">E</span>
+                <span class="brand-word"><b>EventEase</b><span>Management Suite</span></span>
+            </a>
+            <nav class="nav-links">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="nav-link" asp-controller="Event" asp-action="List">Events</a>
+                <a class="nav-link hide-sm" asp-controller="Venue" asp-action="List">Venues</a>
+                <a class="nav-link hide-sm" asp-controller="Booking" asp-action="List">Bookings</a>
+                <a class="nav-link hide-sm" asp-area="" asp-controller="BookingList" asp-action="Index">Booking-List</a>
+                <a class="nav-link hide-sm" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                <a class="btn btn-primary btn-sm nav-cta" asp-controller="Event" asp-action="Create">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                    New Event
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-body">
+        @RenderBody()
+    </div>
+
+    <footer class="site-footer">
+        <div class="container foot-inner">
+            <span>&copy; @DateTime.Now.Year EventEase Management Suite</span>
+            <div class="foot-links">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Event" asp-action="List">Events</a>
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

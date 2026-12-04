@@ -1,0 +1,139 @@
+﻿@* //Code adapted from materials provided by:
+//Lecturer: Farshida wania
+//Course: CLDV6211 - Cloud development
+//Semester: 1
+
+//Modification made:
+//-changed variable names
+//- Added few codes *@
+@model IEnumerable<EventEaseWebApp.Models.Event>
+@{
+    ViewData["Title"] = "Event List";
+}
+<section class="list-wrap">
+    <div class="container">
+        <div class="page-head">
+            <div>
+                <span class="eyebrow">Manage</span>
+                <div class="title-row">
+                    <h1 class="display">Event List</h1>
+                    @if(Model != null)
+                    {
+                        <span class="count-pill"><b>@Model.Count()</b>events </span>
+                    }
+                </div>
+            </div>
+            <a href="@Url.Action("Create", "Event")" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                Add a new event
+            </a>
+        </div>
+        @if (TempData["Error"] != null)
+        {
+            <div style="display:flex;gap:.6rem;align-items:flex-start;padding:14px 18px;background:var(--rose-soft);border:1px solid #eccdd4;color:var(--rose);border-radius:12px;font-weight:600;font-size:.92rem;margin-bottom:1.4rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex:none;margin-top:1px;"><circle cx="12" cy="12" r="9" /><path d="M12 8v4M12 16h.01" /></svg>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-card">
+                <div class="table-scroll">
+                    <table class="evt">
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Start date</th>
+                                <th>End date</th>
+                                <th>Image</th>
+                                <th style="text-align:right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var Event in Model)
+                            {
+                                var typeName = (Event.EventType?.EventTypeName ?? "").Trim();
+                                var badge = typeName.ToLowerInvariant() switch
+                                {
+                                    "wedding" => "badge--rose",
+                                    "music" or "concert" => "badge--blue",
+                                    "conference" or "tech" or "technology" => "badge--amber",
+                                    "social" => "badge--ok",
+                                    "sport" or "sports" => "badge--blue",
+                                    _ => "badge--amber"
+                                };
+                                <tr>
+                                    <td><span class="id-chip">@Event.EventID</span></td>
+                                    <td><span class="evt-name">@Event.Name</span></td>
+                                    <td>
+                                        @if (string.IsNullOrEmpty(typeName))
+                                        {
+                                            <span style="color:var(--ink-3)">&mdash;</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge @badge">@typeName</span>
+                                        }
+                                    </td>
+                                    <td class="evt-desc">@Event.Description</td>
+                                    <td>
+                                        <span class="date-cell">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>
+                                            @Event.StartDate.ToString("dd MMM yyyy")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="date-cell">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>
+                                            @Event.EndDate.ToString("dd MMM yyyy")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(Event.Image))
+                                        {
+                                            <img src="@Event.Image" alt="@Event.Name" style="width:46px;height:46px;border-radius:8px;object-fit:cover;border:1px solid var(--line);display:block;" />
+                                        }
+                                        else
+                                        {
+                                            <span class="id-chip" style="width:46px;height:46px;border-radius:8px;color:var(--ink-3);">&mdash;</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="row-actions" style="justify-content:flex-end;display:flex;">
+                                            <a class="icon-btn" title="Edit" href="@Url.Action("Edit", "Event", new { id = Event.EventID })">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                                            </a>
+                                            <a class="icon-btn danger" title="Delete" href="@Url.Action("Delete", "Event", new { id = Event.EventID })">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" /></svg>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-foot">
+                    <span>Showing @Model.Count() of @Model.Count() events</span>
+                    <a class="feature-link" href="@Url.Action("Index", "Home")">&larr; Back to home</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>
+                </div>
+                <h3>No events yet</h3>
+                <p>Create your first event to see it listed here.</p>
+                <a href="@Url.Action("Create", "Event")" class="btn btn-primary">Add a new event</a>
+            </div>
+        }
+
+    </div>
+</section>
+

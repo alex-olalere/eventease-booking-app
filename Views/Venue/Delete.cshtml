@@ -1,0 +1,45 @@
+﻿@model EventEaseWebApp.Models.Venue
+
+@{
+    ViewData["Title"] = "Delete a Venue";
+}
+
+<section class="detail-wrap">
+    <div class="container">
+
+        <div class="form-head">
+            <span class="eyebrow">Venues</span>
+            <h1 class="display">Delete venue</h1>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-warn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4M12 17h.01" /></svg>
+                Are you sure you want to delete this venue? This action can&rsquo;t be undone.
+            </div>
+
+            <dl class="detail-list">
+                <div class="detail-row"><dt>Venue ID</dt><dd>@Model.VenueID</dd></div>
+                <div class="detail-row"><dt>Name</dt><dd>@Model.Name</dd></div>
+                <div class="detail-row"><dt>Location</dt><dd>@Model.Location</dd></div>
+                <div class="detail-row"><dt>Capacity</dt><dd>@Model.Capacity</dd></div>
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div class="detail-row"><dt>Image</dt><dd class="detail-img"><img src="@Model.Image" alt="@Model.Name" /></dd></div>
+                }
+            </dl>
+
+            <div class="detail-foot">
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="VenueID" value="@Model.VenueID" />
+                    <button type="submit" class="btn btn-danger">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" /></svg>
+                        Delete
+                    </button>
+                    <a href="@Url.Action("List", "Venue")" class="btn btn-ghost">Cancel</a>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
